@@ -5,15 +5,21 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "db:migrate:up": "node-pg-migrate -d DATABASE_URL -m migrations -j js up",
+    "db:migrate:down": "node-pg-migrate -d DATABASE_URL -m migrations -j js down",
+    "db:migrate:create": "node-pg-migrate -m migrations -j js create"
   },
   "dependencies": {
     "next": "16.2.4",
+    "node-pg-migrate": "^8.0.4",
+    "pg": "^8.20.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5"
